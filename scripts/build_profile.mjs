@@ -26,39 +26,48 @@ function writeSvg(relPath, content) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. HERO BANNER (1200 x 440)
+// 1. CINEMATIC 4-PHASE HERO BANNER (1200 x 450)
+//    Phase 1 (0.15s - 1.80s): Profile Photo Reveal (zoom + HUD rings + scan)
+//    Phase 2 (1.05s - 2.60s): ABINESH S Name Reveal (slide + wipe + sweep)
+//    Phase 3 (1.90s - 3.85s): Identity, Headline, Tagline & Skill Chips
+//    Phase 4 (2.30s - 4.40s): Futuristic Neural HUD Environment Lock-In
+//    Pure SMIL + CSS fallback — 100% GitHub Camo & cross-browser compatible.
 // ---------------------------------------------------------------------------
 function buildHeroBanner() {
   const photoBase64 = fs.readFileSync(PHOTO_PATH).toString('base64');
   const photoDataUri = `data:image/jpeg;base64,${photoBase64}`;
 
-  // Perspective cyber grid lines
+  const PX = 216;
+  const PY = 224;
+  const EASE = '0.16 1 0.3 1';
+
+  // Perspective cyber grid floor (Phase 4 environment)
   const vLines = [];
   for (let i = -8; i <= 8; i++) {
-    const xBottom = 600 + i * 115;
+    const xBottom = 600 + i * 118;
     const xTop = 600 + i * 24;
-    vLines.push(`<line x1="${xTop}" y1="292" x2="${xBottom}" y2="440"/>`);
+    vLines.push(`<line x1="${xTop}" y1="302" x2="${xBottom}" y2="450"/>`);
   }
-  const hYs = [302, 316, 334, 356, 382, 412, 438];
+  const hYs = [312, 326, 344, 366, 392, 422, 448];
   const hLines = hYs.map((y) => `<line x1="0" y1="${y}" x2="1200" y2="${y}"/>`);
 
-  // Neural constellation nodes (upper right & background atmosphere)
+  // Neural constellation (balanced negative space, focused on right & edges)
   const nodes = [
-    { x: 430, y: 78, r: 3.2, c: '#a855f7' },
-    { x: 545, y: 52, r: 2.6, c: '#00f0ff' },
-    { x: 690, y: 68, r: 3.0, c: '#c084fc' },
-    { x: 830, y: 46, r: 2.8, c: '#00f0ff' },
-    { x: 965, y: 84, r: 3.6, c: '#a855f7' },
-    { x: 1095, y: 62, r: 2.8, c: '#00f0ff' },
-    { x: 1140, y: 158, r: 3.4, c: '#c084fc' },
-    { x: 1050, y: 205, r: 3.0, c: '#00f0ff' },
-    { x: 1110, y: 278, r: 2.6, c: '#a855f7' },
-    { x: 990, y: 282, r: 2.8, c: '#00f0ff' },
-    { x: 88, y: 76, r: 2.8, c: '#00f0ff' },
-    { x: 62, y: 215, r: 3.2, c: '#a855f7' },
-    { x: 116, y: 344, r: 2.6, c: '#00f0ff' },
-    { x: 356, y: 120, r: 2.4, c: '#c084fc' },
-    { x: 374, y: 312, r: 2.8, c: '#a855f7' },
+    { x: 460, y: 74, r: 2.8, c: '#a855f7' },
+    { x: 585, y: 50, r: 2.4, c: '#00f0ff' },
+    { x: 735, y: 66, r: 2.8, c: '#c084fc' },
+    { x: 878, y: 48, r: 2.5, c: '#00f0ff' },
+    { x: 1002, y: 88, r: 3.4, c: '#a855f7' },
+    { x: 1118, y: 64, r: 2.6, c: '#00f0ff' },
+    { x: 1152, y: 162, r: 3.2, c: '#c084fc' },
+    { x: 1068, y: 214, r: 2.9, c: '#00f0ff' },
+    { x: 1126, y: 288, r: 2.4, c: '#a855f7' },
+    { x: 1006, y: 294, r: 2.7, c: '#00f0ff' },
+    { x: 88, y: 74, r: 2.5, c: '#00f0ff' },
+    { x: 54, y: 218, r: 2.9, c: '#a855f7' },
+    { x: 102, y: 368, r: 2.4, c: '#00f0ff' },
+    { x: 372, y: 110, r: 2.2, c: '#c084fc' },
+    { x: 382, y: 344, r: 2.5, c: '#a855f7' },
   ];
 
   const edges = [
@@ -70,282 +79,434 @@ function buildHeroBanner() {
     .map(([a, b], idx) => {
       const n1 = nodes[a];
       const n2 = nodes[b];
+      const len = Math.ceil(Math.hypot(n2.x - n1.x, n2.y - n1.y));
       const col = idx % 2 === 0 ? '#a855f7' : '#00f0ff';
-      return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${col}" stroke-opacity="0.22" stroke-width="1"/>`;
+      const beg = (2.5 + idx * 0.08).toFixed(2);
+      return `<line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}" stroke="${col}" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="${len}" stroke-dashoffset="${len}">
+        <animate attributeName="stroke-dashoffset" values="${len};0" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="${beg}s" dur="0.9s" fill="freeze"/>
+      </line>`;
     })
     .join('\n      ');
 
   const pulsePaths = [
-    { d: `M${nodes[0].x},${nodes[0].y} L${nodes[1].x},${nodes[1].y} L${nodes[2].x},${nodes[2].y} L${nodes[3].x},${nodes[3].y} L${nodes[4].x},${nodes[4].y}`, dur: '6.5s', color: '#00f0ff' },
-    { d: `M${nodes[5].x},${nodes[5].y} L${nodes[6].x},${nodes[6].y} L${nodes[7].x},${nodes[7].y} L${nodes[9].x},${nodes[9].y}`, dur: '5.4s', color: '#c084fc' },
-    { d: `M${nodes[10].x},${nodes[10].y} L${nodes[11].x},${nodes[11].y} L${nodes[12].x},${nodes[12].y} L${nodes[14].x},${nodes[14].y}`, dur: '7.2s', color: '#00f0ff' },
+    { d: `M${nodes[0].x},${nodes[0].y} L${nodes[1].x},${nodes[1].y} L${nodes[2].x},${nodes[2].y} L${nodes[3].x},${nodes[3].y} L${nodes[4].x},${nodes[4].y}`, dur: '6.8s', beg: '3.6s', color: '#00f0ff' },
+    { d: `M${nodes[5].x},${nodes[5].y} L${nodes[6].x},${nodes[6].y} L${nodes[7].x},${nodes[7].y} L${nodes[9].x},${nodes[9].y}`, dur: '5.6s', beg: '4.2s', color: '#c084fc' },
+    { d: `M${nodes[10].x},${nodes[10].y} L${nodes[11].x},${nodes[11].y} L${nodes[12].x},${nodes[12].y} L${nodes[14].x},${nodes[14].y}`, dur: '7.4s', beg: '4.8s', color: '#00f0ff' },
+    { d: `M${nodes[4].x},${nodes[4].y} L${nodes[7].x},${nodes[7].y} L${nodes[8].x},${nodes[8].y}`, dur: '5.2s', beg: '5.4s', color: '#a855f7' },
   ];
 
   const pulseSvg = pulsePaths
     .map(
-      (p, i) => `
-      <path d="${p.d}" fill="none" stroke="${p.color}" stroke-width="1.2" stroke-opacity="0.18"/>
-      <circle r="2.8" fill="${p.color}" filter="url(#heroGlowSoft)">
-        <animateMotion dur="${p.dur}" begin="${i * 1.1}s" repeatCount="indefinite" path="${p.d}"/>
-        <animate attributeName="opacity" values="0;1;1;0" dur="${p.dur}" begin="${i * 1.1}s" repeatCount="indefinite"/>
+      (p) => `
+      <circle r="2.6" fill="${p.color}" opacity="0" filter="url(#heroGlowSoft)">
+        <animateMotion dur="${p.dur}" begin="${p.beg}" repeatCount="indefinite" path="${p.d}"/>
+        <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.82;1" dur="${p.dur}" begin="${p.beg}" repeatCount="indefinite"/>
       </circle>`
     )
     .join('');
 
   const nodeSvg = nodes
-    .map(
-      (n, i) =>
-        `<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.c}" opacity="0.8">
-        <animate attributeName="opacity" values="0.35;0.95;0.35" dur="${(2.8 + (i % 5) * 0.65).toFixed(2)}s" begin="${(i * 0.25).toFixed(2)}s" repeatCount="indefinite"/>
-      </circle>`
-    )
+    .map((n, i) => {
+      const beg = (2.6 + i * 0.08).toFixed(2);
+      return `<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.c}" opacity="0">
+        <animate attributeName="opacity" values="0;0.85" keyTimes="0;1" begin="${beg}s" dur="0.55s" fill="freeze"/>
+        <animate attributeName="opacity" values="0.85;0.42;0.96;0.85" dur="${(3.2 + (i % 5) * 0.65).toFixed(2)}s" begin="${(3.6 + i * 0.22).toFixed(2)}s" repeatCount="indefinite"/>
+      </circle>`;
+    })
     .join('\n      ');
 
-  // Floating subtle starlight particles
-  const stars = [
-    [160, 48], [290, 38], [488, 128], [625, 104], [774, 130], [912, 118],
-    [1020, 42], [1165, 98], [42, 148], [148, 286], [420, 355], [728, 340],
-    [872, 326], [1042, 336], [1162, 368], [312, 392],
+  // Subtle holographic floating bokeh particles
+  const particles = [
+    [122, 118, 1.3], [326, 98, 1.1], [358, 256, 1.4], [148, 336, 1.2],
+    [512, 134, 1.1], [656, 102, 1.4], [798, 128, 1.0], [932, 116, 1.5],
+    [1044, 52, 1.2], [1166, 112, 1.1], [48, 148, 1.2], [442, 368, 1.3],
+    [744, 356, 1.1], [896, 338, 1.4], [1058, 354, 1.2], [1158, 382, 1.0],
   ];
-  const starSvg = stars
-    .map(
-      ([x, y], i) =>
-        `<circle cx="${x}" cy="${y}" r="${i % 3 === 0 ? 1.5 : 1}" fill="${i % 2 === 0 ? '#00f0ff' : '#c084fc'}" opacity="0.5">
-        <animate attributeName="opacity" values="0.15;0.85;0.15" dur="${(3.2 + (i % 4) * 0.7).toFixed(1)}s" begin="${(i * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
-      </circle>`
-    )
+  const particleSvg = particles
+    .map(([x, y, r], i) => {
+      const col = i % 2 === 0 ? '#00f0ff' : '#c084fc';
+      const dur = (4.6 + (i % 4) * 1.1).toFixed(1);
+      const beg = (2.8 + (i % 6) * 0.35).toFixed(2);
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="0">
+        <animate attributeName="opacity" values="0;0.72;0.18;0.72;0" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/>
+      </circle>`;
+    })
     .join('\n      ');
 
-  // Hero verified chips
+  // Phase 3 verified skill chips (staggered upward entrance)
   const chips = [
-    { label: 'PYTHON', w: 72, c: '#00f0ff' },
-    { label: 'FLASK', w: 66, c: '#a855f7' },
-    { label: 'SQL', w: 50, c: '#22d3ee' },
-    { label: 'ARTIFICIAL INTELLIGENCE', w: 174, c: '#c084fc' },
-    { label: 'ML (BEGINNER)', w: 112, c: '#00f0ff' },
+    { label: 'PYTHON', w: 74, c: '#00f0ff' },
+    { label: 'FLASK', w: 68, c: '#a855f7' },
+    { label: 'SQL', w: 52, c: '#22d3ee' },
+    { label: 'ARTIFICIAL INTELLIGENCE', w: 176, c: '#c084fc' },
+    { label: 'ML (BEGINNER)', w: 114, c: '#00f0ff' },
   ];
-  let chipX = 398;
+  let chipX = 408;
   const chipSvg = chips
-    .map((ch) => {
+    .map((ch, idx) => {
       const x = chipX;
       chipX += ch.w + 10;
+      const beg = (3.08 + idx * 0.1).toFixed(2);
       return `
-    <g transform="translate(${x}, 322)">
-      <rect width="${ch.w}" height="26" rx="6" fill="#0b091a" fill-opacity="0.88" stroke="${ch.c}" stroke-opacity="0.45" stroke-width="1"/>
-      <circle cx="11" cy="13" r="2.3" fill="${ch.c}" fill-opacity="0.9"/>
-      <text x="${ch.w / 2 + 5}" y="16.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#e2e8f0">${esc(ch.label)}</text>
+    <g transform="translate(${x}, 334)">
+      <g opacity="0">
+        <animate attributeName="opacity" values="0;1" keyTimes="0;1" begin="${beg}s" dur="0.5s" fill="freeze"/>
+        <animateTransform attributeName="transform" type="translate" values="0 10;0 0" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="${beg}s" dur="0.6s" fill="freeze"/>
+        <rect width="${ch.w}" height="26" rx="6" fill="#0b091a" fill-opacity="0.9" stroke="${ch.c}" stroke-opacity="0.48" stroke-width="1"/>
+        <circle cx="11" cy="13" r="2.2" fill="${ch.c}" fill-opacity="0.95"/>
+        <text x="${ch.w / 2 + 5}" y="16.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#e2e8f0">${esc(ch.label)}</text>
+      </g>
     </g>`;
     })
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="Abinesh S - AI and Data Science Student - Futuristic Developer Profile Hero">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-label="Abinesh S - AI and Data Science Student - Cinematic Futuristic GitHub Profile">
   <defs>
-    <radialGradient id="heroBg" cx="52%" cy="42%" r="72%">
-      <stop offset="0%" stop-color="#0d0a24"/>
-      <stop offset="52%" stop-color="#060511"/>
-      <stop offset="100%" stop-color="#020206"/>
+    <!-- Deep obsidian studio backdrop -->
+    <radialGradient id="heroBg" cx="50%" cy="44%" r="74%">
+      <stop offset="0%" stop-color="#0d0922"/>
+      <stop offset="54%" stop-color="#050410"/>
+      <stop offset="100%" stop-color="#020205"/>
     </radialGradient>
-    <radialGradient id="nebulaPurple" cx="18%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#6d28d9" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#020206" stop-opacity="0"/>
+    <radialGradient id="nebulaPurple" cx="18%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.3"/>
+      <stop offset="58%" stop-color="#581c87" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#020205" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="nebulaCyan" cx="84%" cy="74%" r="48%">
-      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#0891b2" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#020206" stop-opacity="0"/>
+    <radialGradient id="nebulaCyan" cx="84%" cy="72%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22"/>
+      <stop offset="58%" stop-color="#0e7490" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#020205" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="avatarAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/>
-      <stop offset="52%" stop-color="#a855f7" stop-opacity="0.26"/>
+    <radialGradient id="portraitAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.4"/>
+      <stop offset="48%" stop-color="#a855f7" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="48%" stop-color="#e0f9ff"/>
-      <stop offset="76%" stop-color="#c084fc"/>
-      <stop offset="100%" stop-color="#00f0ff"/>
-    </linearGradient>
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.75"/>
-    </linearGradient>
-    <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#a855f7" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.34"/>
-    </linearGradient>
-    <linearGradient id="energyLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="50%" stop-color="#00f0ff"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.1"/>
-    </linearGradient>
     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#00f0ff"/>
       <stop offset="50%" stop-color="#a855f7"/>
       <stop offset="100%" stop-color="#00f0ff"/>
     </linearGradient>
-    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.06"/>
+      <stop offset="38%" stop-color="#a855f7" stop-opacity="0.17"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="energyLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="52%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="portraitScanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#00f0ff" stop-opacity="0.45"/>
+      <stop offset="52%" stop-color="#e0f9ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="portraitVignette" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050412" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="nameBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e0f9ff"/>
+    </linearGradient>
+    <linearGradient id="nameLastGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="55%" stop-color="#00f0ff"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <!-- Animated specular light sweep across typography -->
+    <linearGradient id="nameSweepGrad" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="380" y2="90">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#c084fc" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="65%" stop-color="#00f0ff" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+      <animate attributeName="x1" values="240;940;940" keyTimes="0;0.24;1" dur="7.5s" begin="1.95s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="400;1100;1100" keyTimes="0;0.24;1" dur="7.5s" begin="1.95s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="bgBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.055"/>
       <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="wipeEdgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e0f9ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+
     <filter id="heroGlowSoft" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="heroGlowText" x="-20%" y="-40%" width="140%" height="180%">
-      <feGaussianBlur stdDeviation="6" result="blur"/>
-      <feColorMatrix in="blur" type="matrix" values="0.6 0 0 0 0.25  0 0.8 0 0 0.1  0 0 1 0 0.45  0 0 0 0.65 0" result="glow"/>
+    <filter id="heroGlowText" x="-16%" y="-36%" width="132%" height="172%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0.38 0 0 0 0.22  0 0.72 0 0 0.14  0 0 1 0 0.44  0 0 0 0.42 0" result="glow"/>
       <feMerge>
         <feMergeNode in="glow"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+
     <clipPath id="heroFrameClip">
-      <rect x="2" y="2" width="1196" height="436" rx="20"/>
+      <rect x="2" y="2" width="1196" height="446" rx="20"/>
     </clipPath>
-    <clipPath id="avatarClip">
-      <circle cx="212" cy="218" r="96"/>
+    <clipPath id="portraitClip">
+      <circle cx="0" cy="0" r="96"/>
     </clipPath>
+    <!-- Phase 2 progressive horizontal reveal wipe for ABINESH S -->
+    <clipPath id="nameRevealClip">
+      <rect x="402" y="130" width="0" height="90">
+        <animate attributeName="width" values="0;520" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="1.1s" dur="1.05s" fill="freeze"/>
+      </rect>
+    </clipPath>
+
     <style>
-      .spin-slow { transform-origin: 212px 218px; animation: rotCW 26s linear infinite; }
-      .spin-rev { transform-origin: 212px 218px; animation: rotCCW 18s linear infinite; }
-      .aura-pulse { transform-origin: 212px 218px; animation: auraBeat 4.2s ease-in-out infinite; }
-      .beam-sweep { animation: sweepX 8.5s ease-in-out infinite; }
-      .status-blink { animation: blink 2s ease-in-out infinite; }
-      @keyframes rotCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes rotCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-      @keyframes auraBeat { 0%, 100% { opacity: 0.72; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.04); } }
-      @keyframes sweepX { 0% { transform: translateX(-320px); } 100% { transform: translateX(1320px); } }
-      @keyframes blink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+      .status-blink { animation: statusPulse 2.4s ease-in-out infinite; }
+      @keyframes statusPulse { 0%, 100% { opacity: 0.42; } 50% { opacity: 1; } }
     </style>
   </defs>
 
   <g clip-path="url(#heroFrameClip)">
-    <!-- Base Obsidian Nebula -->
-    <rect width="1200" height="440" fill="url(#heroBg)"/>
-    <rect width="1200" height="440" fill="url(#nebulaPurple)"/>
-    <rect width="1200" height="440" fill="url(#nebulaCyan)"/>
+    <!-- Sophisticated Deep Obsidian Canvas -->
+    <rect width="1200" height="450" fill="url(#heroBg)"/>
 
-    <!-- Subtle Cyber Grid Floor -->
-    <g stroke="url(#gridFade)" stroke-width="0.9">
+    <!-- Controlled Purple & Cyan Ambient Lighting (blooms smoothly at start) -->
+    <rect width="1200" height="450" fill="url(#nebulaPurple)" opacity="0">
+      <animate attributeName="opacity" values="0;1" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="0s" dur="1.6s" fill="freeze"/>
+    </rect>
+    <rect width="1200" height="450" fill="url(#nebulaCyan)" opacity="0">
+      <animate attributeName="opacity" values="0;1" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="0.4s" dur="1.8s" fill="freeze"/>
+    </rect>
+
+    <!-- PHASE 4: Perspective Cyber Grid Floor -->
+    <g stroke="url(#gridFade)" stroke-width="0.85" opacity="0">
+      <animate attributeName="opacity" values="0;0.9" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="2.4s" dur="1.5s" fill="freeze"/>
       ${vLines.join('\n      ')}
       ${hLines.join('\n      ')}
     </g>
 
-    <!-- Horizon Glow Line -->
-    <line x1="0" y1="292" x2="1200" y2="292" stroke="#a855f7" stroke-opacity="0.22" stroke-width="1"/>
-    <line x1="200" y1="292" x2="1000" y2="292" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1.2">
-      <animate attributeName="opacity" values="0.25;0.75;0.25" dur="4s" repeatCount="indefinite"/>
-    </line>
+    <!-- Horizon Illumination Line -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="2.5s" dur="1.2s" fill="freeze"/>
+      <line x1="0" y1="302" x2="1200" y2="302" stroke="#a855f7" stroke-opacity="0.2" stroke-width="1"/>
+      <line x1="260" y1="302" x2="940" y2="302" stroke="#00f0ff" stroke-opacity="0.32" stroke-width="1.2">
+        <animate attributeName="opacity" values="0.22;0.7;0.22" dur="4.6s" begin="3.6s" repeatCount="indefinite"/>
+      </line>
+    </g>
 
-    <!-- Neural Network Constellation -->
+    <!-- PHASE 4: Neural Network Constellation & Holographic Dust -->
     <g>
       ${edgeSvg}
       ${pulseSvg}
       ${nodeSvg}
-      ${starSvg}
+      ${particleSvg}
     </g>
 
-    <!-- Subtle Diagonal Sheen Sweep -->
-    <g class="beam-sweep">
-      <polygon points="0,0 160,0 60,440 -100,440" fill="url(#sheenGrad)"/>
+    <!-- Subtle Ambient Diagonal Atmosphere Beam -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="3.8s" dur="1s" fill="freeze"/>
+      <polygon points="0,0 210,0 80,450 -130,450" fill="url(#bgBeamGrad)">
+        <animateTransform attributeName="transform" type="translate" values="-300 0;1400 0" dur="12s" begin="4s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+  </g>
+
+  <!-- Outer Chamfered Viewport Border & Corner Reticles -->
+  <rect x="1.5" y="1.5" width="1197" height="447" rx="20" fill="none" stroke="url(#borderGrad)" stroke-width="1.3" stroke-opacity="0.22">
+    <animate attributeName="stroke-opacity" values="0.18;0.64" begin="2.2s" dur="1.2s" fill="freeze"/>
+  </rect>
+  <path d="M26 2 H62 M2 26 V62 M1174 2 H1138 M1198 26 V62 M26 448 H62 M2 424 V388 M1174 448 H1138 M1198 424 V388" stroke="#00f0ff" stroke-width="1.8" stroke-linecap="round" fill="none" stroke-opacity="0">
+    <animate attributeName="stroke-opacity" values="0;0.76" begin="2.35s" dur="0.9s" fill="freeze"/>
+  </path>
+
+  <!-- PHASE 4: Top HUD Telemetry Header -->
+  <g transform="translate(36, 36)" opacity="0">
+    <animate attributeName="opacity" values="0;1" begin="2.65s" dur="0.8s" fill="freeze"/>
+    <circle class="status-blink" cx="6" cy="0" r="3.4" fill="#00f0ff"/>
+    <text x="18" y="3.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" letter-spacing="2" fill="#94a3b8">SYS.ONLINE  //  <tspan fill="#67e8f9">ABINESH-0</tspan></text>
+  </g>
+  <g transform="translate(1164, 36)" opacity="0">
+    <animate attributeName="opacity" values="0;1" begin="2.8s" dur="0.8s" fill="freeze"/>
+    <text text-anchor="end" y="3.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#94a3b8">AI &amp; DATA SCIENCE  ·  <tspan fill="#d8b4fe">PORTFOLIO NODE 01</tspan></text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- PHASE 1: CINEMATIC PROFILE PHOTO REVEAL (Centered at 216, 224)          -->
+  <!-- ======================================================================= -->
+  <g transform="translate(${PX}, ${PY})">
+    <!-- Ambient Neon Halo Aura -->
+    <circle r="154" fill="url(#portraitAura)" opacity="0">
+      <animate attributeName="opacity" values="0;0.9" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="0.1s" dur="1.2s" fill="freeze"/>
+      <animate attributeName="opacity" values="0.9;0.7;0.96;0.9" dur="5.2s" begin="1.3s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Outermost Ultra-Subtle Orbit Ring -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0.34" begin="1.15s" dur="0.9s" fill="freeze"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="48s" repeatCount="indefinite"/>
+        <circle r="146" fill="none" stroke="#c084fc" stroke-width="0.9" stroke-dasharray="6 12"/>
+      </g>
     </g>
 
-    <!-- Faint Scanline Texture -->
-    <line x1="0" y1="0" x2="1200" y2="0" stroke="#00f0ff" stroke-opacity="0.16" stroke-width="2">
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 440" dur="7s" repeatCount="indefinite"/>
-    </line>
+    <!-- Outer Rotating Electric Cyan Telemetry Ring -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="0.88s" dur="0.8s" fill="freeze"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="34s" repeatCount="indefinite"/>
+        <circle r="131" fill="none" stroke="#00f0ff" stroke-opacity="0.54" stroke-width="1.5" stroke-dasharray="56 18 14 18 82 24"/>
+        <circle cx="0" cy="-131" r="2.8" fill="#00f0ff" filter="url(#heroGlowSoft)"/>
+        <circle cx="131" cy="0" r="2.2" fill="#c084fc"/>
+        <circle cx="0" cy="131" r="2.6" fill="#00f0ff"/>
+      </g>
+    </g>
+
+    <!-- Middle Counter-Rotating Neon Purple Precision Caliper Arc -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="0.62s" dur="0.75s" fill="freeze"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+        <circle r="116" fill="none" stroke="#a855f7" stroke-opacity="0.75" stroke-width="1.9" stroke-dasharray="94 34 30 22"/>
+        <path d="M0 -122 V-110 M0 110 V122 M-122 0 H-110 M110 0 H122" stroke="#d8b4fe" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Corner Targeting Reticles around Portrait -->
+    <path d="M-118 -108 H-102 M-118 -108 V-92 M118 -108 H102 M118 -108 V-92 M-118 108 H-102 M-118 108 V92 M118 108 H102 M118 108 V92" stroke="#a855f7" stroke-opacity="0" stroke-width="1.4" stroke-linecap="round" fill="none">
+      <animate attributeName="stroke-opacity" values="0;0.58" begin="1.1s" dur="0.7s" fill="freeze"/>
+    </path>
+
+    <!-- Inner Precision Gradient Ring (draws smoothly around portrait) -->
+    <circle r="102" fill="#050410" stroke="url(#ringGrad)" stroke-width="2.5" stroke-dasharray="641" stroke-dashoffset="641" filter="url(#heroGlowSoft)">
+      <animate attributeName="stroke-dashoffset" values="641;0" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="0.32s" dur="1.15s" fill="freeze"/>
+    </circle>
+
+    <!-- ACTUAL PROFILE PHOTO: Smooth Cinematic Zoom-In (Sharp & Realistic) -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="0.2s" dur="0.95s" fill="freeze"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="0.76;1" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="0.2s" dur="1.35s" fill="freeze"/>
+        <image href="${photoDataUri}" x="-98" y="-98" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#portraitClip)"/>
+        <!-- Subtle bottom depth vignette (face remains crisp & unaltered) -->
+        <circle r="96" fill="url(#portraitVignette)"/>
+        <!-- Initial Reveal Scanline Sweep -->
+        <g clip-path="url(#portraitClip)">
+          <rect x="-98" y="-120" width="196" height="26" fill="url(#portraitScanGrad)" opacity="0">
+            <animate attributeName="opacity" values="0;0.85;0" keyTimes="0;0.5;1" begin="0.88s" dur="1.25s" fill="freeze"/>
+            <animate attributeName="y" values="-120;104" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="0.88s" dur="1.25s" fill="freeze"/>
+          </rect>
+          <!-- Subtle Ambient Scan Pulse -->
+          <rect x="-98" y="-120" width="196" height="18" fill="url(#portraitScanGrad)" opacity="0">
+            <animate attributeName="opacity" values="0;0.24;0;0" keyTimes="0;0.1;0.22;1" dur="9s" begin="4.2s" repeatCount="indefinite"/>
+            <animate attributeName="y" values="-120;108;108;108" keyTimes="0;0.22;0.23;1" dur="9s" begin="4.2s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <!-- Crisp Specular Rim -->
+        <circle r="96" fill="none" stroke="#00f0ff" stroke-opacity="0.32" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- Portrait Status Pill (glides smoothly into place) -->
+    <g transform="translate(-58, 124)" opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="1.45s" dur="0.65s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="-58 134;-58 124" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="1.45s" dur="0.7s" fill="freeze"/>
+      <rect width="116" height="24" rx="12" fill="#050510" stroke="#00f0ff" stroke-opacity="0.62" stroke-width="1.1"/>
+      <circle class="status-blink" cx="16" cy="12" r="3" fill="#00f0ff"/>
+      <text x="64" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="1.4" fill="#e0f9ff">ABINESH-0</text>
+    </g>
   </g>
 
-  <!-- Outer Neon Frame & Corner Brackets -->
-  <rect x="1.5" y="1.5" width="1197" height="437" rx="20" fill="none" stroke="url(#borderGrad)" stroke-width="1.4" stroke-opacity="0.62"/>
-  <path d="M24 2 H58 M2 24 V58 M1176 2 H1142 M1198 24 V58 M24 438 H58 M2 416 V382 M1176 438 H1142 M1198 416 V382" stroke="#00f0ff" stroke-width="2" stroke-opacity="0.72" stroke-linecap="round" fill="none"/>
-
-  <!-- Top HUD Telemetry Bar -->
-  <g transform="translate(36, 34)">
-    <circle class="status-blink" cx="6" cy="0" r="3.6" fill="#00f0ff"/>
-    <text x="18" y="3.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="2" fill="#94a3b8">SYS.ONLINE  //  <tspan fill="#67e8f9">ABINESH-0</tspan></text>
-  </g>
-  <g transform="translate(1164, 34)">
-    <text text-anchor="end" y="3.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#94a3b8">AI &amp; DATA SCIENCE  ·  <tspan fill="#d8b4fe">NODE 01</tspan></text>
-  </g>
-
-  <!-- Circular Glowing Profile Photo + Rotating HUD Rings -->
+  <!-- ======================================================================= -->
+  <!-- PHASE 2 & PHASE 3: TYPOGRAPHY REVEAL                                    -->
+  <!-- ======================================================================= -->
   <g>
-    <!-- Soft Neon Aura -->
-    <circle class="aura-pulse" cx="212" cy="218" r="142" fill="url(#avatarAura)"/>
-
-    <!-- Outer Rotating Segmented Cyan Ring -->
-    <g class="spin-slow">
-      <circle cx="212" cy="218" r="126" fill="none" stroke="#00f0ff" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="48 16 14 16 74 22"/>
-      <circle cx="212" cy="92" r="3" fill="#00f0ff"/>
-      <circle cx="338" cy="218" r="2.5" fill="#c084fc"/>
-      <circle cx="212" cy="344" r="3" fill="#00f0ff"/>
+    <!-- PHASE 3A: Eyebrow Role Pill (AI & DATA SCIENCE STUDENT) -->
+    <g transform="translate(408, 96)" opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="1.92s" dur="0.6s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="408 108;408 96" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="1.92s" dur="0.65s" fill="freeze"/>
+      <rect width="272" height="28" rx="14" fill="#a855f7" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.58" stroke-width="1"/>
+      <circle class="status-blink" cx="16" cy="14" r="3" fill="#00f0ff"/>
+      <text x="29" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#f3e8ff">AI &amp; DATA SCIENCE STUDENT</text>
     </g>
 
-    <!-- Middle Counter-Rotating Purple Precision Arc -->
-    <g class="spin-rev">
-      <circle cx="212" cy="218" r="113" fill="none" stroke="#a855f7" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="90 36 28 24"/>
-      <path d="M212 99 V107 M212 329 V337 M93 218 H101 M323 218 H331" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- PHASE 2: ABINESH S — Smooth side slide + progressive wipe + light sweep -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="1.05s" dur="0.35s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="36 0;0 0" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="1.05s" dur="1.1s" fill="freeze"/>
+
+      <g clip-path="url(#nameRevealClip)">
+        <!-- Primary Crisp Name -->
+        <text x="406" y="204" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="2.5" fill="url(#nameBaseGrad)" filter="url(#heroGlowText)">ABINESH <tspan fill="url(#nameLastGrad)">S</tspan></text>
+        <!-- Cinematic Specular Light Sweep Overlay -->
+        <text x="406" y="204" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="2.5" fill="url(#nameSweepGrad)" pointer-events="none">ABINESH S</text>
+      </g>
+
+      <!-- Leading Optical Wipe Edge during Name Entrance -->
+      <rect x="402" y="140" width="24" height="72" fill="url(#wipeEdgeGrad)" opacity="0">
+        <animate attributeName="x" values="390;910" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="1.1s" dur="1.05s" fill="freeze"/>
+        <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.1;0.82;1" begin="1.1s" dur="1.05s" fill="freeze"/>
+      </rect>
     </g>
 
-    <!-- Inner Sharp Gradient Ring -->
-    <circle cx="212" cy="218" r="101" fill="#05050d" stroke="url(#ringGrad)" stroke-width="2.6" filter="url(#heroGlowSoft)"/>
-
-    <!-- Actual Public GitHub Avatar (base64 embedded, zero external requests) -->
-    <image href="${photoDataUri}" x="114" y="120" width="196" height="196" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
-
-    <!-- Subtle Vignette Rim over Photo Edge -->
-    <circle cx="212" cy="218" r="96" fill="none" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1.4"/>
-
-    <!-- Live Status Pill at bottom of frame -->
-    <g transform="translate(154, 336)">
-      <rect width="116" height="24" rx="12" fill="#050510" stroke="#00f0ff" stroke-opacity="0.65" stroke-width="1.1"/>
-      <circle class="status-blink" cx="17" cy="12" r="3.4" fill="#00f0ff"/>
-      <text x="65" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#e0f9ff">ONLINE</text>
+    <!-- PHASE 2: Glowing Underline Light Trail -->
+    <g>
+      <line x1="408" y1="224" x2="948" y2="224" stroke="url(#energyLine)" stroke-width="2" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540">
+        <animate attributeName="stroke-dashoffset" values="540;0" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="1.62s" dur="0.9s" fill="freeze"/>
+      </line>
+      <line x1="408" y1="224" x2="948" y2="224" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="110 540" opacity="0" filter="url(#heroGlowSoft)">
+        <animate attributeName="opacity" values="0;0.95" begin="2.5s" dur="0.4s" fill="freeze"/>
+        <animate attributeName="stroke-dashoffset" from="650" to="0" dur="4.2s" begin="2.5s" repeatCount="indefinite"/>
+      </line>
     </g>
 
-    <!-- Corner Targeting Reticles around Avatar -->
-    <path d="M96 112 H112 M96 112 V128 M328 112 H312 M328 112 V128 M96 324 H112 M96 324 V308 M328 324 H312 M328 324 V308" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-  </g>
-
-  <!-- Right Identity & Headline Block -->
-  <g>
-    <!-- Eyebrow Role Pill -->
-    <g transform="translate(398, 96)">
-      <rect width="268" height="28" rx="14" fill="#a855f7" fill-opacity="0.14" stroke="#c084fc" stroke-opacity="0.55" stroke-width="1"/>
-      <circle class="status-blink" cx="16" cy="14" r="3.2" fill="#00f0ff"/>
-      <text x="29" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#e9d5ff">AI &amp; DATA SCIENCE STUDENT</text>
+    <!-- PHASE 3B: Handle & Verified Public Location -->
+    <g transform="translate(408, 252)" opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="2.18s" dur="0.6s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="408 262;408 252" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="2.18s" dur="0.65s" fill="freeze"/>
+      <text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.2" fill="#94a3b8">
+        <tspan fill="#00f0ff">@abinesh-0</tspan>
+        <tspan fill="#475569">  //  </tspan>
+        <tspan fill="#cbd5e1">Coimbatore, Tamil Nadu, India</tspan>
+      </text>
     </g>
 
-    <!-- Name -->
-    <text x="396" y="198" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="74" font-weight="800" letter-spacing="2" fill="url(#nameGrad)" filter="url(#heroGlowText)">ABINESH S</text>
+    <!-- PHASE 3C: Supporting Headline -->
+    <g transform="translate(408, 286)" opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="2.45s" dur="0.65s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="408 298;408 286" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="2.45s" dur="0.7s" fill="freeze"/>
+      <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19.5" font-weight="600" letter-spacing="0.2" fill="#f8fafc">Exploring AI, ML &amp; Software Development</text>
+    </g>
 
-    <!-- Handle + Verified Public Location -->
-    <text x="400" y="229" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" letter-spacing="1.2" fill="#94a3b8">
-      <tspan fill="#00f0ff">@abinesh-0</tspan>
-      <tspan fill="#475569">  //  </tspan>
-      <tspan fill="#cbd5e1">Coimbatore, Tamil Nadu, India</tspan>
-    </text>
+    <!-- PHASE 3D: Tagline -->
+    <g transform="translate(408, 312)" opacity="0">
+      <animate attributeName="opacity" values="0;1" begin="2.74s" dur="0.65s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="408 324;408 312" keyTimes="0;1" calcMode="spline" keySplines="${EASE}" begin="2.74s" dur="0.7s" fill="freeze"/>
+      <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">Building the Future, One Project at a Time.</text>
+    </g>
 
-    <!-- Animated Energy Line -->
-    <rect x="400" y="246" width="540" height="2.2" rx="1.1" fill="url(#energyLine)" fill-opacity="0.35"/>
-    <line x1="400" y1="247" x2="940" y2="247" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="140 540">
-      <animate attributeName="stroke-dashoffset" from="680" to="0" dur="3.8s" repeatCount="indefinite"/>
-    </line>
-
-    <!-- Verified Tagline -->
-    <text x="400" y="279" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="500" fill="#f1f5f9">Exploring AI, ML &amp; Software Development</text>
-    <text x="400" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="400" fill="#cbd5e1">Building the Future, One Project at a Time.</text>
-
-    <!-- Confirmed Skill Highlight Chips -->
+    <!-- PHASE 3E: Verified Skill Highlight Chips -->
     ${chipSvg}
+  </g>
+
+  <!-- Subtle Bottom HUD Coordinate Footer -->
+  <g transform="translate(1164, 424)" opacity="0">
+    <animate attributeName="opacity" values="0;0.7" begin="3.4s" dur="0.9s" fill="freeze"/>
+    <text text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.6" fill="#64748b">NEURAL INTERFACE  //  GITHUB.COM/ABINESH-0</text>
   </g>
 </svg>`;
 }
