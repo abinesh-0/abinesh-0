@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="242" viewBox="0 0 540 242" role="img" aria-label="AI Resume Analyzer - Resume analysis platform with OTP auth, career matching, skill-gap analysis, roadmaps, and OCR PDF handling.">
+  <defs>
+    <linearGradient id="bg_resume" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05050d"/>
+      <stop offset="55%" stop-color="#0a081e"/>
+      <stop offset="100%" stop-color="#040712"/>
+    </linearGradient>
+    <linearGradient id="bd_resume" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#1e1b3a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="gl_resume" cx="12%" cy="8%" r="65%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#05050d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sh_resume" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cl_resume"><rect x="1" y="1" width="538" height="240" rx="15"/></clipPath>
+    <style>
+      .sheen_resume { animation: sheenMove_resume 7.2s ease-in-out infinite; animation-delay: 1.1s; }
+      @keyframes sheenMove_resume {
+        0%, 62% { transform: translateX(-200px); }
+        100% { transform: translateX(640px); }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cl_resume)">
+    <rect width="540" height="242" fill="url(#bg_resume)"/>
+    <rect width="540" height="242" fill="url(#gl_resume)"/>
+    <!-- subtle tech grid dots -->
+    <g fill="#a855f7" fill-opacity="0.16">
+      <circle cx="482" cy="120" r="1"/><circle cx="500" cy="120" r="1"/><circle cx="518" cy="120" r="1"/>
+      <circle cx="482" cy="138" r="1"/><circle cx="500" cy="138" r="1"/><circle cx="518" cy="138" r="1"/>
+    </g>
+    <!-- holographic sweep -->
+    <polygon class="sheen_resume" points="0,0 110,0 40,242 -70,242" fill="url(#sh_resume)"/>
+  </g>
+
+  <!-- Outer neon border -->
+  <rect x="0.8" y="0.8" width="538.4" height="240.4" rx="15" fill="none" stroke="url(#bd_resume)" stroke-width="1.3"/>
+  <!-- Top energy bar -->
+  <rect x="24" y="0.5" width="96" height="2.4" rx="1.2" fill="#a855f7">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="3.2s" begin="1.1s" repeatCount="indefinite"/>
+  </rect>
+  <!-- HUD Corner brackets -->
+  <path d="M16 1 H30 M1 16 V30 M524 1 H510 M539 16 V30 M16 241 H30 M1 226 V212 M524 241 H510 M539 226 V212" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+  <!-- Domain Vector Icon -->
+  <g transform="translate(50, 50)">
+    <rect x="-26" y="-26" width="52" height="52" rx="13" fill="#0d0b22" stroke="#a855f7" stroke-opacity="0.5" stroke-width="1.2"/>
+    <path d="M-8,-11 h11 l5,5 v17 h-16 z" fill="none" stroke="#a855f7" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M3,-11 v5 h5" fill="none" stroke="#00f0ff" stroke-width="1.5"/>
+              <line x1="-4.5" y1="-1" x2="4.5" y2="-1" stroke="#00f0ff" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="-4.5" y1="3.5" x2="4.5" y2="3.5" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="-4.5" y1="8" x2="1.5" y2="8" stroke="#00f0ff" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Title & Repo Subtitle -->
+  <text x="90" y="45" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.3" fill="#f8fafc">AI Resume Analyzer</text>
+  <text x="90" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#94a3b8">abinesh-0/ai-resume-analyzer</text>
+
+  <!-- Category Pill -->
+  <g transform="translate(412, 26)">
+    <rect width="104" height="23" rx="11.5" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-opacity="0.5" stroke-width="0.9"/>
+    <text x="52" y="15" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.1" fill="#a855f7">WEB / NLP</text>
+  </g>
+
+  <!-- Verified Description -->
+  <text x="24" y="112" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" fill="#cbd5e1">Resume analysis platform with OTP auth, career matching,</text>
+  <text x="24" y="133" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" fill="#cbd5e1">skill-gap analysis, roadmaps, and OCR PDF handling.</text>
+
+  <!-- Verified Tech Tags -->
+  
+    <g transform="translate(24, 158)">
+      <rect width="58" height="24" rx="6" fill="#0d0b20" stroke="#a855f7" stroke-opacity="0.42" stroke-width="0.9"/>
+      <text x="29" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#e2e8f0">Flask</text>
+    </g>
+    <g transform="translate(90, 158)">
+      <rect width="94" height="24" rx="6" fill="#0d0b20" stroke="#a855f7" stroke-opacity="0.42" stroke-width="0.9"/>
+      <text x="47" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#e2e8f0">PostgreSQL</text>
+    </g>
+    <g transform="translate(192, 158)">
+      <rect width="86.60000000000001" height="24" rx="6" fill="#0d0b20" stroke="#a855f7" stroke-opacity="0.42" stroke-width="0.9"/>
+      <text x="43.300000000000004" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#e2e8f0">Tesseract</text>
+    </g>
+    <g transform="translate(286.6, 158)">
+      <rect width="64.4" height="24" rx="6" fill="#0d0b20" stroke="#a855f7" stroke-opacity="0.42" stroke-width="0.9"/>
+      <text x="32.2" y="15.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#e2e8f0">Docker</text>
+    </g>
+
+  <!-- Bottom Action Strip -->
+  <line x1="24" y1="199" x2="516" y2="199" stroke="#1e1b3a" stroke-width="1"/>
+  <circle cx="30" cy="218" r="3.4" fill="#a855f7">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.1s" begin="1.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="42" y="222" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.1" fill="#94a3b8">PUBLIC REPOSITORY</text>
+  <text x="516" y="222" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#a855f7">EXPLORE REPO  →</text>
+</svg>

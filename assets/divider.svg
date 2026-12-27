@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="26" viewBox="0 0 1200 26" role="presentation">
+  <defs>
+    <linearGradient id="divTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="divGlow" x="-40%" y="-100%" width="180%" height="300%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <line x1="60" y1="13" x2="1140" y2="13" stroke="url(#divTrack)" stroke-width="1.2"/>
+  <line x1="600" y1="13" x2="1100" y2="13" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="60 500" filter="url(#divGlow)">
+    <animate attributeName="stroke-dashoffset" from="60" to="-500" dur="3.4s" repeatCount="indefinite"/>
+  </line>
+  <line x1="600" y1="13" x2="100" y2="13" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-dasharray="60 500" filter="url(#divGlow)">
+    <animate attributeName="stroke-dashoffset" from="60" to="-500" dur="3.4s" repeatCount="indefinite"/>
+  </line>
+  <g transform="translate(600, 13)">
+    <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" fill="#05050d" stroke="#00f0ff" stroke-width="1.4"/>
+    <circle r="2" fill="#c084fc">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

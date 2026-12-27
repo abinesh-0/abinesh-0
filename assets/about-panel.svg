@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="236" viewBox="0 0 1100 236" role="img" aria-label="About Abinesh S - Developer Profile Terminal">
+  <defs>
+    <linearGradient id="abBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05050d"/>
+      <stop offset="55%" stop-color="#0a071c"/>
+      <stop offset="100%" stop-color="#040711"/>
+    </linearGradient>
+    <linearGradient id="abBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="abGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="abOrb" cx="85%" cy="50%" r="35%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1098" height="234" rx="16" fill="url(#abBg)" stroke="url(#abBorder)" stroke-width="1.2"/>
+  <rect x="1" y="1" width="1098" height="234" rx="16" fill="url(#abOrb)"/>
+
+  <!-- Terminal Top Bar -->
+  <line x1="1" y1="38" x2="690" y2="38" stroke="#1f1c3a" stroke-width="1"/>
+  <line x1="690" y1="1" x2="690" y2="235" stroke="#1f1c3a" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="24" cy="20" r="4.5" fill="#a855f7"/>
+  <circle cx="40" cy="20" r="4.5" fill="#00f0ff"/>
+  <circle cx="56" cy="20" r="4.5" fill="#475569"/>
+  <text x="74" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#94a3b8">abinesh-0@neural-core  //  profile.json</text>
+
+  <!-- Terminal Content (Strictly Verified Facts) -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">
+    <text x="28" y="66" fill="#64748b">{</text>
+    <text x="48" y="92"><tspan fill="#c084fc">"name"</tspan><tspan fill="#64748b">:</tspan>        <tspan fill="#e0f9ff">"Abinesh S"</tspan><tspan fill="#64748b">,</tspan></text>
+    <text x="48" y="116"><tspan fill="#c084fc">"github"</tspan><tspan fill="#64748b">:</tspan>      <tspan fill="#67e8f9">"@abinesh-0"</tspan><tspan fill="#64748b">,</tspan></text>
+    <text x="48" y="140"><tspan fill="#c084fc">"role"</tspan><tspan fill="#64748b">:</tspan>        <tspan fill="#e0f9ff">"AI &amp; Data Science Student"</tspan><tspan fill="#64748b">,</tspan></text>
+    <text x="48" y="164"><tspan fill="#c084fc">"location"</tspan><tspan fill="#64748b">:</tspan>    <tspan fill="#e2e8f0">"Coimbatore, Tamil Nadu, India"</tspan><tspan fill="#64748b">,</tspan></text>
+    <text x="48" y="188"><tspan fill="#c084fc">"mission"</tspan><tspan fill="#64748b">:</tspan>     <tspan fill="#a5f3fc">"Building the Future, One Project at a Time."</tspan></text>
+    <text x="28" y="212" fill="#64748b">}</text>
+  </g>
+
+  <!-- Right Panel: Animated Neural Network Topology -->
+  <text x="896" y="26" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#94a3b8">NEURAL PIPELINE TOPOLOGY</text>
+  <g>
+    <line x1="752" y1="66" x2="858" y2="50" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="66" x2="858" y2="95" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="66" x2="858" y2="141" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="66" x2="858" y2="186" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="118" x2="858" y2="50" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="118" x2="858" y2="95" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="118" x2="858" y2="141" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="118" x2="858" y2="186" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="170" x2="858" y2="50" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="170" x2="858" y2="95" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="170" x2="858" y2="141" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="752" y1="170" x2="858" y2="186" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="50" x2="964" y2="74" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="50" x2="964" y2="118" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="50" x2="964" y2="162" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="95" x2="964" y2="74" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="95" x2="964" y2="118" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="95" x2="964" y2="162" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="141" x2="964" y2="74" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="141" x2="964" y2="118" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="141" x2="964" y2="162" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="186" x2="964" y2="74" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="186" x2="964" y2="118" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="858" y1="186" x2="964" y2="162" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="964" y1="74" x2="1044" y2="118" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="964" y1="118" x2="1044" y2="118" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="964" y1="162" x2="1044" y2="118" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1"/>
+    <circle r="2.8" fill="#00f0ff" filter="url(#abGlow)">
+      <animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M752,66 L858,95 L964,74 L1044,118"/>
+    </circle>
+    <circle r="2.8" fill="#c084fc" filter="url(#abGlow)">
+      <animateMotion dur="3.8s" begin="0.8s" repeatCount="indefinite" path="M752,118 L858,141 L964,162 L1044,118"/>
+    </circle>
+    <circle r="2.8" fill="#00f0ff" filter="url(#abGlow)">
+      <animateMotion dur="4.1s" begin="1.6s" repeatCount="indefinite" path="M752,170 L858,50 L964,118 L1044,118"/>
+    </circle>
+    <circle cx="752" cy="66" r="6" fill="#080616" stroke="#a855f7" stroke-width="1.8"/>
+    <circle cx="752" cy="66" r="2.3" fill="#c084fc">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.20s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="752" cy="118" r="6" fill="#080616" stroke="#00f0ff" stroke-width="1.8"/>
+    <circle cx="752" cy="118" r="2.3" fill="#00f0ff">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.65s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="752" cy="170" r="6" fill="#080616" stroke="#a855f7" stroke-width="1.8"/>
+    <circle cx="752" cy="170" r="2.3" fill="#c084fc">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="858" cy="50" r="6" fill="#080616" stroke="#00f0ff" stroke-width="1.8"/>
+    <circle cx="858" cy="50" r="2.3" fill="#00f0ff">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.55s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="858" cy="95" r="6" fill="#080616" stroke="#a855f7" stroke-width="1.8"/>
+    <circle cx="858" cy="95" r="2.3" fill="#c084fc">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.20s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="858" cy="141" r="6" fill="#080616" stroke="#00f0ff" stroke-width="1.8"/>
+    <circle cx="858" cy="141" r="2.3" fill="#00f0ff">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.65s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="858" cy="186" r="6" fill="#080616" stroke="#a855f7" stroke-width="1.8"/>
+    <circle cx="858" cy="186" r="2.3" fill="#c084fc">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="964" cy="74" r="6" fill="#080616" stroke="#00f0ff" stroke-width="1.8"/>
+    <circle cx="964" cy="74" r="2.3" fill="#00f0ff">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.55s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="964" cy="118" r="6" fill="#080616" stroke="#a855f7" stroke-width="1.8"/>
+    <circle cx="964" cy="118" r="2.3" fill="#c084fc">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.20s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="964" cy="162" r="6" fill="#080616" stroke="#00f0ff" stroke-width="1.8"/>
+    <circle cx="964" cy="162" r="2.3" fill="#00f0ff">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.65s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1044" cy="118" r="9" fill="#080616" stroke="#00f0ff" stroke-width="1.8"/>
+    <circle cx="1044" cy="118" r="3.5" fill="#c084fc">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.10s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <text x="752" y="212" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#64748b">INPUT</text>
+  <text x="858" y="212" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#64748b">HIDDEN</text>
+  <text x="964" y="212" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#64748b">MODEL</text>
+  <text x="1044" y="212" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#00f0ff">BUILD</text>
+
+  <!-- HUD Corner Brackets -->
+  <path d="M18 1 H34 M1 18 V34 M1082 1 H1066 M1099 18 V34 M18 235 H34 M1 218 V202 M1082 235 H1066 M1099 218 V202" stroke="#00f0ff" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</svg>
